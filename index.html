@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | مطور واجهات أمامية</title>
+    <!-- خط القاهرة الاحترافي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-main: #09090b;
+            --bg-card: #121216;
+            --bg-card-hover: #18181f;
+            --accent: #3b82f6; /* أزرق نيون */
+            --accent-2: #8b5cf6; /* بنفسجي */
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 25%),
+                radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.12), transparent 25%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- قسم البداية (Bento Hero Section) --- */
+        .bento-hero {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .bento-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 35px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .bento-box:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        /* صندوق التعريف */
+        .intro-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            width: fit-content;
+            margin-bottom: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .badge span.dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22c55e;
+        }
+
+        .intro-box h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .intro-box h1 span {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .intro-box p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+
+        .photo-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(145deg, #121216 0%, #1a1a24 100%);
+        }
+
+        .photo-wrapper {
+            position: relative;
+            width: 310px;
+            height: 310px;
+            border-radius: 28px;
+            padding: 6px;
+            background: linear-gradient(45deg, var(--accent), var(--accent-2));
+            margin-bottom: 18px;
+            transform: rotate(-2deg);
+            transition: transform 0.4s ease;
+        }
+
+        .photo-box:hover .photo-wrapper {
+            transform: rotate(0deg) scale(1.03);
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 22px;
+            background-color: #27272a;
+        }
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .skills-tags span {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        .projects-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .projects-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+.project-img {
+    width: 100%;
+    height: 180px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 1px solid var(--border-color);
+}
+
+.project-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-img img {
+    transform: scale(1.07);
+}
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            background: var(--bg-card-hover);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.6);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .project-number {
+            font-size: 0.85rem;
+            font-weight: 900;
+            color: var(--accent);
+            background: rgba(59, 130, 246, 0.1);
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .project-category {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .project-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .tech-stack span {
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.04);
+            color: #d4d4d8;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+
+        .card-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+        }
+
+        .btn-link {
+            text-decoration: none;
+            text-align: center;
+            padding: 9px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-live {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-live:hover {
+            background: #2563eb;
+        }
+
+        .btn-code {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+        }
+
+        .btn-code:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        @media (max-width: 992px) {
+            .bento-hero { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            .projects-grid { grid-template-columns: 1fr; }
+            .intro-box h1 { font-size: 2.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <section class="bento-hero">
+            <div class="bento-box intro-box">
+                <div class="badge"><span class="dot"></span> متاح لمشاريع جديدة</div>
+                <h1>أهلاً، أنا <span>Khaled ElGahawy</span><br>مطور مواقع وواجهات أمامية</h1>
+                <p>أحوّل الأفكار الإبداعية إلى مواقع ويب تفاعلية وسريعة. قمت بتطوير العديد من المشاريع المتنوعة بين المتاجر الإلكترونية، المنصات التعليمية، والمواقع التفاعلية باستخدام أحدث تقنيات الويب.</p>
+                <div class="social-links">
+                    <a href="#" class="social-btn" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.instagram.com/khaled_elga7awy?avpt=cnRzMm93YWNxcHhh&utm_source=qr" class="social-btn" title="instgram"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/201026798933?s=p" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="khaledelgahawy1@gmail.com" class="social-btn" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="bento-box photo-box">
+                <div class="photo-wrapper">
+                    <img src="protofff.jpg" alt="صورتي الشخصية">
+                </div>
+                <div class="skills-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="projects-header">
+                <h2>أحدث أعمالي (9 مشاريع)</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterProjects('all', this)">الكل (9)</button>
+                    <button class="filter-btn" onclick="filterProjects('store', this)">متاجر ومطاعم</button>
+                    <button class="filter-btn" onclick="filterProjects('platform', this)">منصات ومحتوى</button>
+                    <button class="filter-btn" onclick="filterProjects('app', this)">تطبيقات تفاعلية</button>
+                </div>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+                <!-- مشروع 1 -->
+                <div class="project-card" data-category="store">
+                    <div>
+                        <div class="project-img">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlHcdcMuEWB5vIzVukYAji3LVr2m2MmRSb-ZcV8fHqJg&s=10" alt="متجر Local للأزياء">
+        </div>
+                        <div class="card-top">
+                            <span class="project-number">01</span>
+                            <span class="project-category">متجر إلكتروني</span>
+                        </div>
+                        <h3>متجر Local للأزياء</h3>
+                        <p>موقع متكامل لعرض وتصفح أحدث صيحات الملابس بتصميم عصري متجاوب مع جميع الشاشات.</p>
+                        <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JS</span></div>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://khaledelgahawy1-commits.github.io/local-/" target="_blank" class="btn-link btn-live"><i class="fas fa-external-link-alt"></i> معاينة</a>
+                        
+                    </div>
+                </div>
+
+                <!-- مشروع 2 -->
+                <div class="project-card" data-category="store">
+                    <div>
+                        <div class="project-img">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRzMlye5H2Kxz1N54ZySHVpi-pF4Ht53uXqh-Gf29Mjw&s=10" alt="صورة المشروع">
+</div>
+                        <div class="card-top">
+                            <span class="project-number">02</span>
+                            <span class="project-category">مطاعم</span>
+                        </div>
+                        <h3> Hot Meal</h3>
+                        <p>موقع لطلب الوجبات السريعة مع قائمة طعام تفاعلية وتصميم جذاب يبرز تفاصيل المنتجات.</p>
+                        <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JS</span></div>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://khaledelgahawy1-commits.github.io/hot-meal/" target="_blank" class="btn-link btn-live"><i class="fas fa-external-link-alt"></i> معاينة</a>
+                    </div>
+                </div>
+
+                <!-- مشروع 3 -->
+                <div class="project-card" data-category="store">
+                    <div>
+                        <div class="project-img">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgZTQtyWWCOuUr4ofDv1u9ltsPEZBH-vdUdjjVPKixFg&s=10" alt="صورة المشروع">
+</div>
+                        <div class="card-top">
+                            <span class="project-number">03</span>
+                            <span class="project-category">خدمات طبية</span>
+                        </div>
+                        <h3>صيدليه الجحاوي</h3>
+                        <p>منصة إلكترونية لخدمات الصيدليات تتيح البحث عن الأدوية وطلبها بواجهة مستخدم بسيطة وسريعة.</p>
+                        <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JS</span></div>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://khaledelgahawy1-commits.github.io/pharamity/" target="_blank" class="btn-link btn-live"><i class="fas fa-external-link-alt"></i> معاينة</a>
+                    </div>
+                </div>
+
+                <!-- مشروع 4 -->
+                <div class="project-card" data-category="platform">
+                    <div>
+                        <div class="project-img">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqEjFJ3LZSaB3mTaeRtkgfpOAPOe3eqU83twYuWsjSRQ&s=10" alt="صورة المشروع">
+</div>
+                        <div class="card-top">
+                            <span class="project-number">04</span>
+                            <span class="project-category">منصة تعليمية</span>
+                        </div>
+                        <h3>منصة خالد صقر</h3>
+                        <p>موقع مخصص لعرض الدروس والمحاضرات للطلاب بتنظيم احترافي وتقسيمات واضحة للمحتوى.</p>
+                        <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JS</span></div>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://khaledelgahawy1-commits.github.io/khaledsakr/" target="_blank" class="btn-link btn-live"><i class="fas fa-external-link-alt"></i> معاينة</a>
+                    </div>
+                </div>
+
+                <!-- مشروع 5 -->
+                <div class="project-card" data-category="platform">
+                    <div>
+                        <div class="project-img">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNBKj59YxBADesjAFajANM5NRVYRjlGConPg_N3fwCTg&s=10" alt="صورة المشروع">
+</div>
+                        <div class="card-top">
+                            <span class="project-number">05</span>
+                            <span class="project-category">سياحة وتراث</span>
+                        </div>
+                        <h3>المتحف المصري وكنوز الفراعنة</h3>
+                        <p>موقع تعريفي يستعرض الحضارة المصرية والقطع الأثرية بأسلوب بصري غني وتأثيرات حركة مميزة.</p>
+                        <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JS</span></div>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://khaledelgahawy1-commits.github.io/asar/" target="_blank" class="btn-link btn-live"><i class="fas fa-external-link-alt"></i> معاينة</a>
+                    </div>
+                </div>
+
+                <!-- مشروع 6 -->
+                <div class="project-card" data-category="platform">
+                    <div>
+                        <div class="project-img">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwfAiS_gmoE5-yx2jjhsmQ2QVSpB9ttlRhmRWU2PJaRA&s=10" alt="صورة المشروع">
+</div>
+                        <div class="card-top">
+                            <span class="project-number">06</span>
+                            <span class="project-category">إعلام وبث</span>
+                        </div>
+                        <h3>بوابة القنوات التلفزيونية</h3>
+                        <p>منصة لعرض جداول البرامج والبث الخاص بالقنوات الفضائية بتصميم منظم وسريع التصفح.</p>
+                        <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JS</span></div>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://khaledelgahawy1-commits.github.io/dmc/" target="_blank" class="btn-link btn-live"><i class="fas fa-external-link-alt"></i> معاينة</a>
+                    </div>
+                </div>
+
+                <!-- مشروع 7 -->
+                <div class="project-card" data-category="platform">
+                    <div>
+                        <div class="project-img">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTy1jVOygCQCC6G5fy8RXaanMioWSotubRf_PJ3DYIuLw&s=10" alt="صورة المشروع">
+</div>
+                        <div class="card-top">
+                            <span class="project-number">07</span>
+                            <span class="project-category">ترفيه</span>
+                        </div>
+                        <h3>عالم بن تن التفاعلي</h3>
+                        <p>موقع ترفيهي يعرض الشخصيات والمغامرات بألوان حيوية وتأثيرات تفاعلية تناسب الجمهور.</p>
+                        <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JS</span></div>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://khaledelgahawy1-commits.github.io/ben10/" target="_blank" class="btn-link btn-live"><i class="fas fa-external-link-alt"></i> معاينة</a>
+                    </div>
+                </div>
+
+                <!-- مشروع 8 -->
+                <div class="project-card" data-category="app">
+                    <div>
+                        <div class="project-img">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwCCRVrRJ_erKW81HbGMBypkdN3o5SKdXAb3MSaJDv6Q&s=10" alt="صورة المشروع">
+</div>
+                        <div class="card-top">
+                            <span class="project-number">08</span>
+                            <span class="project-category">ألعاب ويب</span>
+                        </div>
+                        <h3>لعبة الألوان (Color Game)</h3>
+                        <p>لعبة تفاعلية لاختبار التركيز وسرعة البديهة في تمييز درجات الألوان مبنية بالكامل بـ JavaScript.</p>
+                        <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://khaledelgahawy1-commits.github.io/colour/" target="_blank" class="btn-link btn-live"><i class="fas fa-external-link-alt"></i> معاينة</a>
+                    </div>
+                </div>
+                                <!-- مشروع 10 -->
+                <div class="project-card" data-category="platform">
+                    <div>
+                        <div class="project-img">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzXj5BXn5KN4HJbGjii-zklR9DubZJSCqPfmuuuvnJ0g&s=10" alt="صورة المشروع">
+</div>
+                        <div class="card-top">
+                            <span class="project-number">05</span>
+                            <span class="project-category">أدوات</span>
+                        </div>
+                        <h3>الوزاره المصريه</h3>
+                        <p>موقع تعريفي يستعرض الوزارة المصريه وارقام الشكاوي.</p>
+                        <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JS</span></div>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://khaledelgahawy1-commits.github.io/wezara/" target="_blank" class="btn-link btn-live"><i class="fas fa-external-link-alt"></i> معاينة</a>
+                    </div>
+                </div>
+
+                <!-- مشروع 9 -->
+                <div class="project-card" data-category="app">
+                    <div>
+                        <div class="project-img">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFzU7wZUBPJtBKqrfT7WbFVmnfKze7gL10DAlgHGp6ag&s=10" alt="صورة المشروع">
+</div>
+                        <div class="card-top">
+                            <span class="project-number">09</span>
+                            <span class="project-category">أدوات</span>
+                        </div>
+                        <h3>آلة حاسبة متطورة</h3>
+                        <p>تطبيق آلة حاسبة بتصميم عصري يدعم العمليات الحسابية الأساسية والمتقدمة بسلاسة تامة.</p>
+                        <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://khaledelgahawy1-commits.github.io/calcouletor/
+" target="_blank" class="btn-link btn-live"><i class="fas fa-external-link-alt"></i> معاينة</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function filterProjects(category, btn) {
+            // تحديث الزر النشط
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // فلترة الكروت
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
